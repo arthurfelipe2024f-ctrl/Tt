@@ -296,6 +296,7 @@ export class UI {
   // ---------------- dialogue ----------------
   showDialogue(name, text, choices = [], portrait) {
     this.dialogueOpen = true;
+    document.body.classList.add('dialogue-open');
     this.el.dialogue.classList.remove('hidden');
     this.el.dlgName.textContent = name || '—';
     this.el.dlgText.textContent = text;
@@ -321,6 +322,7 @@ export class UI {
 
   hideDialogue() {
     this.dialogueOpen = false;
+    document.body.classList.remove('dialogue-open');
     this.el.dialogue.classList.add('hidden');
   }
 
@@ -346,6 +348,7 @@ export class UI {
     this.scriptTimer = this.scriptAuto ? (line.duration || 3800) / 1000 : 9999;
     this.el.dialogue.classList.remove('hidden');
     this.dialogueOpen = true;
+    document.body.classList.add('dialogue-open');
     this.el.dlgName.textContent = line.name || '—';
     this.el.dlgText.textContent = line.text;
     this.el.dlgPortrait.textContent = (line.name || '?')[0];
